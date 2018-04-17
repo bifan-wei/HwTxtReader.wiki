@@ -6,7 +6,6 @@
         android:background="#f9fbdf" />
 ```
 
-<br><br>
 
 ### 通过TxtReaderView 加载文件
 ```java
@@ -29,7 +28,6 @@
        }); 
 ```
 
-<br><br>
 
 ### 通过TxtReaderView 加载字符串数据
 
@@ -83,12 +81,6 @@
      mTxtReaderView.loadFromProgress(int paragraphIndex, int charIndex);//通过字符位置精确跳转
 ```
 
-<br><br>
-### 进度跳转
-```java
-     mTxtReaderView.loadFromProgress(mMenuHolder.mSeekBar.getProgress());//0~100
-     mTxtReaderView.loadFromProgress(int paragraphIndex, int charIndex);//通过字符位置精确跳转
-```
 
 ### 保存当前进度（建议退出时调用，只对加载文件方式起效）
 ```java
