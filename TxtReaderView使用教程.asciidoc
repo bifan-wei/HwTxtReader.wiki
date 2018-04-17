@@ -1,6 +1,4 @@
 ### 引入TxtReaderView 
-<br>
-
 ```java
    <com.hw.txtreaderlib.main.TxtReaderView    
         android:layout_width="match_parent"
@@ -9,3 +7,170 @@
 ```
 
 <br><br>
+
+### 通过TxtReaderView 加载文件
+```java
+  mTxtReaderView.loadTxtFile(FilePath, new ILoadListener() { 
+           @Override 
+           public void onSuccess() { 
+            //加载成功回调 
+               initWhenLoadDone(); 
+           } 
+
+           @Override 
+           public void onFail(TxtMsg txtMsg) { 
+              //加载失败回调 
+           } 
+
+           @Override 
+           public void onMessage(String message) {  
+           //加载过程信息回调 
+           } 
+       }); 
+```
+
+<br><br>
+
+### 通过TxtReaderView 加载字符串数据
+
+```java
+  mTxtReaderView.loadText(testText, new ILoadListener() {
+            @Override
+            public void onSuccess() {
+                setBookName("test with str");
+                initWhenLoadDone();
+            }
+
+            @Override
+            public void onFail(TxtMsg txtMsg) {
+                //加载失败信息
+                toast(txtMsg + "");
+            }
+
+            @Override
+            public void onMessage(String message) {
+                //加载过程信息
+            }
+        });
+```
+
+<br><br>
+### 调节字体大小
+```java
+  mTxtReaderView.setTextSize(textSize);
+```
+
+<br><br>
+### 调节背景颜色与字体颜色（同时设置）
+```java
+    mTxtReaderView.setStyle(BgColor, TextColor);
+```
+
+
+<br><br>
+### 调节字体是否加粗
+```java
+  mTxtReaderView.setTextBold(true);
+```
+
+<br><br>
+### 获取章节数据
+```java
+   List<IChapter> mChapters = mTxtReaderView.getChapters();//获取所有章节
+    IChapter currentChapter = mTxtReaderView.getCurrentChapter();//获取当前页章节
+```
+
+
+<br><br>
+### 进度跳转
+```java
+     mTxtReaderView.loadFromProgress(mMenuHolder.mSeekBar.getProgress());//0~100
+     mTxtReaderView.loadFromProgress(int paragraphIndex, int charIndex);//通过字符位置精确跳转
+```
+
+<br><br>
+### 进度跳转
+```java
+     mTxtReaderView.loadFromProgress(mMenuHolder.mSeekBar.getProgress());//0~100
+     mTxtReaderView.loadFromProgress(int paragraphIndex, int charIndex);//通过字符位置精确跳转
+```
+
+<br><br>
+### 保存当前进度（建议退出时调用，只对加载文件方式起效）
+```java
+    mTxtReaderView.saveCurrentProgress();
+```
+
+<br><br>
+### 翻页方式切换
+```java
+         if (!isSwitchTranslate) {
+                mTxtReaderView.setPageSwitchByCover();//滑盖翻页
+            } else {
+                mTxtReaderView.setPageSwitchByTranslate();//平移翻页
+            }
+```
+
+<br><br>
+### 退出清除数据（退出时调用）
+```java
+ mTxtReaderView.getTxtReaderContext().Clear();
+ mTxtReaderView = null;
+```
+
+<br><br>
+### 中间区域点击监听
+```java
+  mTxtReaderView.setOnCenterAreaClickListener(new ICenterAreaClickListener() {
+            @Override
+            public boolean onCenterClick(float widthPercentInView) {
+                mSettingText.performClick();
+                return true;//返回true说明事件被消耗
+            }
+
+            @Override
+            public boolean onOutSideCenterClick(float widthPercentInView) {
+                if (mBottomMenu.getVisibility() == View.VISIBLE) {
+                    mSettingText.performClick();
+                    return true;//返回true说明事件被消耗，不会执行点击翻页效果，返回false将执行点击翻页
+                }
+                return false;
+            }
+        });
+```
+
+<br><br>
+### 长按选择文字监听
+```java
+   mTxtReaderView.setOnTextSelectListener(new ITextSelectListener() {
+            @Override
+            public void onTextChanging(String selectText) {
+                onCurrentSelectedText(selectText);
+            }
+
+            @Override
+            public void onTextSelected(String selectText) {
+                onCurrentSelectedText(selectText);
+            }
+        });
+```
+
+<br><br>
+### 长按选择模式监听
+```java
+   mTxtReaderView.setOnSliderListener(new ISliderListener() {
+            @Override
+            public void onShowSlider(String currentSelectedText) {//滑动条出现了
+                onCurrentSelectedText(currentSelectedText);
+                Show(ClipboardView);
+            }
+
+            @Override
+            public void onReleaseSlider() {//滑动条消失了
+                Gone(ClipboardView);
+            }
+        });
+```
+
+
+
