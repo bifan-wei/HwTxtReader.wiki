@@ -11,11 +11,11 @@ HwTxtReader 是一个轻量级文本加载控件，如果你项目中需要快�
 6.可以进行长按滑动选择复制文字。<br>
 7.数字与英文字符显示特点颜色。<br>
 8.自动跳转到上次保存阅读进度。<br><br>
-# 具体使用请阅读HwTxtPlayActivity使用教程
+具体使用请阅读HwTxtPlayActivity使用教程
 <br>
 <br>
 
 除了使用HwTxtPlayActivity，你也可以继承HwTxtPlayActivity，在默认界面继承上增加自己的需求使用，或者直接使用TxtReaderView进行自定义。<br><br>
-#  具体使用请阅读TxtReaderView使用教程
+具体使用请阅读TxtReaderView使用教程
 
 
