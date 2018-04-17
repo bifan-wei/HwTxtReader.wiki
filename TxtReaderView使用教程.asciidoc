@@ -54,26 +54,22 @@
         });
 ```
 
-<br><br>
 ### 调节字体大小
 ```java
   mTxtReaderView.setTextSize(textSize);
 ```
 
-<br><br>
 ### 调节背景颜色与字体颜色（同时设置）
 ```java
     mTxtReaderView.setStyle(BgColor, TextColor);
 ```
 
 
-<br><br>
 ### 调节字体是否加粗
 ```java
   mTxtReaderView.setTextBold(true);
 ```
 
-<br><br>
 ### 获取章节数据
 ```java
    List<IChapter> mChapters = mTxtReaderView.getChapters();//获取所有章节
@@ -81,7 +77,6 @@
 ```
 
 
-<br><br>
 ### 进度跳转
 ```java
      mTxtReaderView.loadFromProgress(mMenuHolder.mSeekBar.getProgress());//0~100
@@ -95,13 +90,11 @@
      mTxtReaderView.loadFromProgress(int paragraphIndex, int charIndex);//通过字符位置精确跳转
 ```
 
-<br><br>
 ### 保存当前进度（建议退出时调用，只对加载文件方式起效）
 ```java
     mTxtReaderView.saveCurrentProgress();
 ```
 
-<br><br>
 ### 翻页方式切换
 ```java
          if (!isSwitchTranslate) {
@@ -111,14 +104,12 @@
             }
 ```
 
-<br><br>
 ### 退出清除数据（退出时调用）
 ```java
  mTxtReaderView.getTxtReaderContext().Clear();
  mTxtReaderView = null;
 ```
 
-<br><br>
 ### 中间区域点击监听
 ```java
   mTxtReaderView.setOnCenterAreaClickListener(new ICenterAreaClickListener() {
@@ -139,7 +130,6 @@
         });
 ```
 
-<br><br>
 ### 长按选择文字监听
 ```java
    mTxtReaderView.setOnTextSelectListener(new ITextSelectListener() {
@@ -155,7 +145,6 @@
         });
 ```
 
-<br><br>
 ### 长按选择模式监听
 ```java
    mTxtReaderView.setOnSliderListener(new ISliderListener() {
