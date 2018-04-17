@@ -1,4 +1,5 @@
-## 引入TxtReaderView <br>
+### 引入TxtReaderView 
+<br>
 ```java
  <com.hw.txtreaderlib.main.TxtReaderView    
         android:layout_width="match_parent"
