@@ -8,7 +8,7 @@ allprojects {
 		}
   
   dependencies {
-	        compile 'com.github.bifan-wei:HwTxtReader:V1.1'
+	        compile 'com.github.bifan-wei:HwTxtReader:V1.2'
 	}
 ```
 
