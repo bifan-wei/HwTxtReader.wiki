@@ -1,4 +1,4 @@
-### 引入TxtReaderView 
+#### 引入TxtReaderView 
 ```java
    <com.bifan.txtreaderlib.main.TxtReaderView    
         android:layout_width="match_parent"
@@ -7,7 +7,7 @@
 ```
 
 
-### 通过TxtReaderView 加载文件
+#### 通过TxtReaderView 加载文件
 ```java
   mTxtReaderView.loadTxtFile(FilePath, new ILoadListener() { 
            @Override 
