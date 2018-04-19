@@ -29,7 +29,7 @@
 ```
 
 
-### 通过TxtReaderView 加载字符串数据
+#### 通过TxtReaderView 加载字符串数据
 
 ```java
   mTxtReaderView.loadText(testText, new ILoadListener() {
@@ -52,42 +52,42 @@
         });
 ```
 
-### 调节字体大小
+#### 调节字体大小
 ```java
   mTxtReaderView.setTextSize(textSize);
 ```
 
-### 调节背景颜色与字体颜色（同时设置）
+#### 调节背景颜色与字体颜色（同时设置）
 ```java
     mTxtReaderView.setStyle(BgColor, TextColor);
 ```
 
 
-### 调节字体是否加粗
+#### 调节字体是否加粗
 ```java
   mTxtReaderView.setTextBold(true);
 ```
 
-### 获取章节数据
+#### 获取章节数据
 ```java
    List<IChapter> mChapters = mTxtReaderView.getChapters();//获取所有章节
     IChapter currentChapter = mTxtReaderView.getCurrentChapter();//获取当前页章节
 ```
 
 
-### 进度跳转
+#### 进度跳转
 ```java
      mTxtReaderView.loadFromProgress(mMenuHolder.mSeekBar.getProgress());//0~100
      mTxtReaderView.loadFromProgress(int paragraphIndex, int charIndex);//通过字符位置精确跳转
 ```
 
 
-### 保存当前进度（建议退出时调用，只对加载文件方式起效）
+#### 保存当前进度（建议退出时调用，只对加载文件方式起效）
 ```java
     mTxtReaderView.saveCurrentProgress();
 ```
 
-### 翻页方式切换
+#### 翻页方式切换
 ```java
          if (!isSwitchTranslate) {
                 mTxtReaderView.setPageSwitchByCover();//滑盖翻页
@@ -96,13 +96,23 @@
             }
 ```
 
-### 退出清除数据（退出时调用）
+#### 退出清除数据（退出时调用）
 ```java
  mTxtReaderView.getTxtReaderContext().Clear();
  mTxtReaderView = null;
 ```
 
-### 中间区域点击监听
+#### 如何实现书签功能
+```java
+  默认的页面是目前不带书签功能的，如果有该需求，可以继承HwTxtPlayActivity或者参考HwTxtPlayActivity自定义写页面。实现书签功能，需要自己保存书签数据，然后跳转到书签位置。获取书签数据位置可以获取通过获取当前页面首行数据为书签数据，获取方法为
+
+ITxtLine firstLine = mTxtReaderView.getCurrentFirstLines()//通过获取行数据字符串，
+TxtChar firstChar = firstLine.getFirstChar();//获取首个字符，然后你自己记录保存firstChar.ParagraphIndex与 firstChar.CharIndex
+
+跳转书签进度时，只需要调用mTxtReaderView.loadFromProgress(int paragraphIndex, int charIndex) 即可跳转到该书签页面去
+```
+
+#### 中间区域点击监听
 ```java
   mTxtReaderView.setOnCenterAreaClickListener(new ICenterAreaClickListener() {
             @Override
@@ -122,7 +132,7 @@
         });
 ```
 
-### 长按选择文字监听
+#### 长按选择文字监听
 ```java
    mTxtReaderView.setOnTextSelectListener(new ITextSelectListener() {
             @Override
@@ -137,7 +147,7 @@
         });
 ```
 
-### 长按选择模式监听
+#### 长按选择模式监听
 ```java
    mTxtReaderView.setOnSliderListener(new ISliderListener() {
             @Override
