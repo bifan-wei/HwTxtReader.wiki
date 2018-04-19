@@ -104,7 +104,9 @@
 
 #### 如何实现书签功能
 ```java
-  默认的页面是目前不带书签功能的，如果有该需求，可以继承HwTxtPlayActivity或者参考HwTxtPlayActivity自定义写页面。实现书签功能，需要自己保存书签数据，然后跳转到书签位置。获取书签数据位置可以获取通过获取当前页面首行数据为书签数据，获取方法为
+  默认的页面是目前不带书签功能的，如果有该需求，可以继承HwTxtPlayActivity或者参考HwTxtPlayActivity自定义写页面。
+实现书签功能，需要自己保存书签数据，然后跳转到书签位置。获取书签数据位置可以获取通过获取当前页面首行数据为书签数据，
+获取方法为：
 
 ITxtLine firstLine = mTxtReaderView.getCurrentFirstLines()//通过获取行数据字符串，
 TxtChar firstChar = firstLine.getFirstChar();//获取首个字符，然后你自己记录保存firstChar.ParagraphIndex与 firstChar.CharIndex
