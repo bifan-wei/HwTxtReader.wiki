@@ -57,6 +57,11 @@
   mTxtReaderView.setTextSize(textSize);
 ```
 
+#### 英文、数字等特殊字符去除显示特定颜色
+```java
+   TxtConfig.saveIsShowSpecialChar(this, false);
+```
+
 #### 调节背景颜色与字体颜色（同时设置）
 ```java
     mTxtReaderView.setStyle(BgColor, TextColor);
