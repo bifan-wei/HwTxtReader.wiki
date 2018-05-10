@@ -101,6 +101,37 @@
             }
 ```
 
+#### 当前进度监听
+```java
+     mTxtReaderView.setPageChangeListener(new IPageChangeListener() {
+            @Override
+            public void onCurrentPage(float progress) {             
+            }
+        });
+```
+
+#### 当前是首页或者尾页监听
+```java
+    //注意如果文本是只有一页，两个事件将回调
+    mTxtReaderView.setOnPageEdgeListener(new IPageEdgeListener() {
+    @Override
+    public void onCurrentFirstPage() {
+    toast("onCurrentFirstPage");
+    }
+
+    @Override
+    public void onCurrentLastPage() {
+    toast("onCurrentLastPage");
+    }
+    });
+```
+
+#### 修改页面翻页时间，时间越短翻页速度越快
+```java
+  //建议不要太低，不要低于200，太低其实效果也不大好吧
+  TxtConfig.savePageSwitchDuration(this,200);
+```
+
 #### 退出清除数据（退出时调用）
 ```java
  mTxtReaderView.getTxtReaderContext().Clear();
