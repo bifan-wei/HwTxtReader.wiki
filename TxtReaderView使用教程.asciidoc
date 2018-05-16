@@ -86,6 +86,11 @@
      mTxtReaderView.loadFromProgress(int paragraphIndex, int charIndex);//通过字符位置精确跳转
 ```
 
+#### 修改滑动条样式，不设置使用默认的，现在还支持MuiLetSlider，也可以自己自定义绘制
+```java
+   mTxtReaderView.setLeftSlider(new MuiLetSlider());//修改左滑动条
+   mTxtReaderView.setRightSlider(new MuiRightSlider());//修改右滑动条
+```
 
 #### 保存当前进度（建议退出时调用，只对加载文件方式起效）
 ```java
