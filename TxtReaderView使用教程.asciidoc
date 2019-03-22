@@ -205,6 +205,7 @@ TxtChar firstChar = firstLine.getFirstChar();//获取首个字符，然后你自
             }
         });
 ```
+
 #### 指定段落间距
 ```java
  TxtConfig.Page_Paragraph_margin = px  //建议在加载 文件/数据 前设置
