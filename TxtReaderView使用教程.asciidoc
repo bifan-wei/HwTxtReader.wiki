@@ -210,7 +210,17 @@ TxtChar firstChar = firstLine.getFirstChar();//获取首个字符，然后你自
  TxtConfig.Page_Paragraph_margin = px  //建议在加载 文件/数据 前设置
 ```
 
+#### 获取当前页数据或者行数据
+```java
+       //获取当前也数据，MidPage:当前页  FirstPage：上一页，LastPage：下一页。
+        IPage currentPage = mTxtReaderView.getTxtReaderContext().getPageData().MidPage();
+        //获取当前也所有行数据
+        List<ITxtLine> lines = currentPage.getLines();
+        //获取第一行数据字符串
+        ITxtLine firstLine = lines.get(0);
+        String firstLineStr = firstLine.getLineStr();
+        //页数据可以通过行数据拼接起来
 
-
+```
 
 
