@@ -223,7 +223,9 @@ TxtChar firstChar = firstLine.getFirstChar();//获取首个字符，然后你自
         //页数据可以通过行数据拼接起来
 
 ```
+
 #### 设置置横向或者竖向显示
+
 ```java
       TxtConfig.saveIsOnVerticalPageMode(this,false);
      注意在跳转到HwTxtPlayActivity显示页面前调用
