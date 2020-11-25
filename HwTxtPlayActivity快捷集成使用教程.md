@@ -8,7 +8,7 @@ allprojects {
 		}
   
   dependencies {
-	        compile 'com.github.bifan-wei:HwTxtReader:V1.3.2' 最新版本号查看release
+	        implementation 'com.github.bifan-wei:HwTxtReader:V2.2'
 	}
 ```
 
