@@ -1,4 +1,8 @@
+#### 说明
+如果HwTxtPlayActivity不能满足你的需求，你可以使用TxtReaderView 自定义阅读器页面，以下为TxtReaderView 的使用接口文档
+
 #### 引入TxtReaderView 
+
 ```java
    <com.bifan.txtreaderlib.main.TxtReaderView    
         android:layout_width="match_parent"
